@@ -58,7 +58,7 @@ export default function TodoApp() {
         }
     };
 
-    const handeToggleTodo = async (id: string, completed: boolean) => {
+    const handleToggleTodo = async (id: string, completed: boolean) => {
         // Optimistic UI update
         setTodos(todos.map(t => t._id === id ? { ...t, completed: !completed } : t));
 
@@ -122,7 +122,7 @@ export default function TodoApp() {
                             <TodoItem
                                 key={todo._id}
                                 todo={todo}
-                                onToggle={() => handeToggleTodo(todo._id, todo.completed)}
+                                onToggle={() => handleToggleTodo(todo._id, todo.completed)}
                                 onDelete={() => handleDeleteTodo(todo._id)}
                             />
                         ))}
